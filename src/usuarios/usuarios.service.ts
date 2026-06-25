@@ -25,7 +25,11 @@ export class UsuariosService {
     return this.usuarioRepository.findOneBy({ id });
   }
 
+  findByEmail(email: string) {
+    return this.usuarioRepository.findOneBy({ email });
+  }
+
   remove(id: number) {
     return this.usuarioRepository.delete(id);
-}
+  }
 }

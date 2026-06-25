@@ -11,5 +11,9 @@ import { Usuario } from './entidades/usuario.entity';
   ],
   controllers: [UsuariosController],
   providers: [UsuariosService],
+  exports: [
+    UsuariosService,
+    TypeOrmModule,
+  ],
 })
 export class UsuariosModule {}

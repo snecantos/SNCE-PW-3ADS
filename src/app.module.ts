@@ -10,6 +10,7 @@ import { ReservasModule } from './reservas/reservas.module';
 import { Usuario } from './usuarios/entidades/usuario.entity';
 import { Mesa } from './mesas/entidades/mesa.entity';
 import { Reserva } from './reservas/entidades/reserva.entity';
+import { AuthModule } from './auth/auth.module';
 @Module({
   imports: [
     TypeOrmModule.forRoot({
@@ -28,6 +29,7 @@ entities: [Usuario, Mesa, Reserva]}),
     UsuariosModule,
     MesasModule,
     ReservasModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
