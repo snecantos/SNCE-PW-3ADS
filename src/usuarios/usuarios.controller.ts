@@ -2,23 +2,32 @@ import {
   Controller,
   Get,
   Post,
-  Body,
-  Param,
-  ParseIntPipe,
   Delete,
+  Param,
+  Body,
+  UseGuards,
 } from '@nestjs/common';
+
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 import { UsuariosService } from './usuarios.service';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
 
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+
+@ApiBearerAuth('JWT-auth')
+@UseGuards(JwtAuthGuard)
 @Controller('usuarios')
 export class UsuariosController {
+
   constructor(
     private readonly usuariosService: UsuariosService,
   ) {}
 
   @Post()
-  create(@Body() createUsuarioDto: CreateUsuarioDto) {
+  create(
+    @Body() createUsuarioDto: CreateUsuarioDto,
+  ) {
     return this.usuariosService.create(createUsuarioDto);
   }
 
@@ -29,15 +38,16 @@ export class UsuariosController {
 
   @Get(':id')
   findOne(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('id') id: string,
   ) {
-    return this.usuariosService.findOne(id);
+    return this.usuariosService.findOne(+id);
   }
 
   @Delete(':id')
   remove(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('id') id: string,
   ) {
-    return this.usuariosService.remove(id);
+    return this.usuariosService.remove(+id);
   }
+
 }

@@ -1,7 +1,10 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 
-import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
+import {
+  SwaggerModule,
+  DocumentBuilder,
+} from '@nestjs/swagger';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -12,6 +15,17 @@ async function bootstrap() {
       'Sistema de Reservas para Restaurante',
     )
     .setVersion('1.0')
+
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+        description: 'Ingrese el token JWT',
+      },
+      'JWT-auth',
+    )
+
     .build();
 
   const document = SwaggerModule.createDocument(
@@ -27,4 +41,5 @@ async function bootstrap() {
 
   await app.listen(3000);
 }
+
 bootstrap();
