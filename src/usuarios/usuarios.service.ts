@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import * as bcrypt from 'bcrypt';
 
 import { Usuario } from './entidades/usuario.entity';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
@@ -12,8 +13,18 @@ export class UsuariosService {
     private usuarioRepository: Repository<Usuario>,
   ) {}
 
-  create(createUsuarioDto: CreateUsuarioDto) {
-    const usuario = this.usuarioRepository.create(createUsuarioDto);
+  async create(createUsuarioDto: CreateUsuarioDto) {
+
+    const hashedPassword = await bcrypt.hash(
+      createUsuarioDto.password,
+      10,
+    );
+
+    const usuario = this.usuarioRepository.create({
+      ...createUsuarioDto,
+      password: hashedPassword,
+    });
+
     return this.usuarioRepository.save(usuario);
   }
 

@@ -7,6 +7,7 @@ import { JwtService } from '@nestjs/jwt';
 
 import { UsuariosService } from '../usuarios/usuarios.service';
 import { LoginDto } from './dto/login.dto';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class AuthService {
@@ -27,12 +28,16 @@ export class AuthService {
         'Usuario no encontrado',
       );
     }
+    const passwordValida = await bcrypt.compare(
+      loginDto.password,
+      usuario.password,
+    );
 
-    if (usuario.password !== loginDto.password) {
+    if (!passwordValida) {
       throw new UnauthorizedException(
-        'Contraseña incorrecta',
-      );
-    }
+       'Contraseña incorrecta',
+     );
+   }
 
     const payload = {
       sub: usuario.id,
@@ -40,9 +45,11 @@ export class AuthService {
       tipo_usuario: usuario.tipo_usuario,
     };
 
-    return {
+    const { password, ...usuarioSinPassword } = usuario;
+
+     return {
       access_token: this.jwtService.sign(payload),
-      usuario,
+      usuario: usuarioSinPassword,
     };
   }
 
